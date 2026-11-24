@@ -1,21 +1,21 @@
 import React, { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
 
 const WA_NUMBER = "6285776486667";
 const WA_TEXT = "Halo Momozzy Care, aku mau tanya ketersediaan kamar untuk kucingku.";
 
 const NAV_LINKS = [
-  { href: "#kenapa-kami", label: "Kenapa kami" },
-  { href: "#rutinitas", label: "Sehari di sini" },
-  { href: "#harga", label: "Harga" },
-  { href: "#syarat", label: "Syarat" },
-  { href: "#faq", label: "FAQ" },
+  { to: "/", label: "Beranda" },
+  { to: "/harga", label: "Harga & Kalkulator" },
+  { to: "/syarat", label: "Syarat & Booking" },
+  { to: "/faq", label: "FAQ" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [isOpenNow, setIsOpenNow] = useState(true);
 
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`;
 
@@ -33,20 +33,14 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection("#" + entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
+    const checkOperationalHours = () => {
+      const hour = new Date().getHours();
+      setIsOpenNow(hour >= 8 && hour < 20);
+    };
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    checkOperationalHours();
+    const timer = setInterval(checkOperationalHours, 60000);
+    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -55,11 +49,11 @@ export default function Navbar() {
       className={`fixed w-full top-0 z-50 px-6 md:px-12 transition-all ${
         scrolled
           ? "s bg-white/90 backdrop-blur-md shadow-[0_1px_0_#e2e8f0] py-[0.7rem]"
-          : "py-4"
+          : "py-4 bg-white/70 backdrop-blur-sm"
       }`}
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <a href="#" className="flex items-center gap-3" aria-label="Momozzy Care">
+        <Link to="/" className="flex items-center gap-3" aria-label="Momozzy Care">
           <svg className="w-10 h-10 shrink-0" aria-hidden="true">
             <use href="#logo-mark" />
           </svg>
@@ -71,23 +65,41 @@ export default function Navbar() {
               Cat Hotel &amp; Boarding
             </span>
           </span>
-        </a>
+        </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              className={`nl hover:text-emerald-600 ${
-                activeSection === link.href ? "on" : ""
-              }`}
-              href={link.href}
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) =>
+                `nl hover:text-emerald-600 transition-colors ${
+                  isActive ? "on font-extrabold" : ""
+                }`
+              }
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <span
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border ${
+              isOpenNow
+                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                : "bg-slate-100 text-slate-600 border-slate-200"
+            }`}
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                isOpenNow ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+              }`}
+            />
+            {isOpenNow ? "Buka • 08–20 WIB" : "Tutup • Chat 24 Jam"}
+          </span>
+
           <a
             href={waUrl}
             target="_blank"
@@ -110,13 +122,15 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden mt-3 bg-white rounded-2xl border border-slate-200 p-4 grid gap-3 text-sm font-semibold">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
               onClick={() => setMobileMenuOpen(false)}
-              href={link.href}
+              className={({ isActive }) => (isActive ? "text-emerald-700 font-extrabold" : "")}
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </div>
       )}

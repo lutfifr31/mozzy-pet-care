@@ -10,23 +10,14 @@ export default function Hargakalkulator() {
     .toISOString()
     .slice(0, 10);
 
+  // useState: menyimpan input kalkulator & profil anabul
+  const [catName, setCatName] = useState(() => localStorage.getItem("momozzy_name") || "");
+  const [catNote, setCatNote] = useState(() => localStorage.getItem("momozzy_note") || "");
   const [checkIn, setCheckIn] = useState(() => localStorage.getItem("momozzy_ci") || "");
   const [checkOut, setCheckOut] = useState(() => localStorage.getItem("momozzy_co") || "");
   const [catCount, setCatCount] = useState(() => Number(localStorage.getItem("momozzy_cn")) || 1);
   const [antarJemput, setAntarJemput] = useState(() => localStorage.getItem("momozzy_aj") === "true");
   const [grooming, setGrooming] = useState(() => localStorage.getItem("momozzy_gr") === "true");
-
-  useEffect(() => {
-    localStorage.setItem("momozzy_ci", checkIn);
-    localStorage.setItem("momozzy_co", checkOut);
-    localStorage.setItem("momozzy_cn", String(catCount));
-    localStorage.setItem("momozzy_aj", String(antarJemput));
-    localStorage.setItem("momozzy_gr", String(grooming));
-
-    if (checkIn && checkOut && checkOut <= checkIn) {
-      setCheckOut("");
-    }
-  }, [checkIn, checkOut, catCount, antarJemput, grooming]);
 
   const waUrl = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   const formatRp = (n) => "Rp" + n.toLocaleString("id-ID");
@@ -51,14 +42,49 @@ export default function Hargakalkulator() {
     ].filter(Boolean);
 
     const waMessage =
-      `Halo Momozzy Care, aku mau booking.\nCheck-in: ${checkIn}\nCheck-out: ${checkOut} (${nights} malam)\nJumlah kucing: ${catCount}\nEstimasi: ${formatRp(total)}` +
+      `Halo Momozzy Care, aku mau booking.` +
+      (catName.trim() ? `\nNama anabul: ${catName.trim()}` : "") +
+      `\nCheck-in: ${checkIn}\nCheck-out: ${checkOut} (${nights} malam)\nJumlah kucing: ${catCount}\nEstimasi: ${formatRp(total)}` +
       (extra.length ? `\nTambahan: ${extra.join(", ")}` : "") +
+      (catNote.trim() ? `\nCatatan khusus: ${catNote.trim()}` : "") +
       "\nMohon info ketersediaannya ya.";
 
     return { wd, we, nights, total, freeGrooming, waMessage };
   };
 
   const est = calculateEstimate();
+
+  // useEffect: sinkronisasi ke localStorage, validasi tanggal, & update judul tab browser
+  useEffect(() => {
+    localStorage.setItem("momozzy_name", catName);
+    localStorage.setItem("momozzy_note", catNote);
+    localStorage.setItem("momozzy_ci", checkIn);
+    localStorage.setItem("momozzy_co", checkOut);
+    localStorage.setItem("momozzy_cn", String(catCount));
+    localStorage.setItem("momozzy_aj", String(antarJemput));
+    localStorage.setItem("momozzy_gr", String(grooming));
+
+    if (checkIn && checkOut && checkOut <= checkIn) {
+      setCheckOut("");
+    }
+
+    if (est) {
+      const targetName = catName.trim() ? ` (${catName.trim()})` : "";
+      document.title = `Estimasi ${formatRp(est.total)}${targetName} - Momozzy Care`;
+    } else {
+      document.title = "Momozzy Pet Care - Hotel & Penitipan Kucing Premium";
+    }
+  }, [catName, catNote, checkIn, checkOut, catCount, antarJemput, grooming, est]);
+
+  const handleReset = () => {
+    setCatName("");
+    setCatNote("");
+    setCheckIn("");
+    setCheckOut("");
+    setCatCount(1);
+    setAntarJemput(false);
+    setGrooming(false);
+  };
 
   return (
     <section id="harga" className="py-24 px-6 md:px-12">
@@ -105,10 +131,46 @@ export default function Hargakalkulator() {
           </div>
 
           <div className="border-2 border-emerald-200 rounded-[2rem] p-8 md:p-10 bg-white">
-            <h3 className="fd text-2xl font-extrabold mb-1">Hitung estimasi</h3>
+            <div className="flex items-start justify-between gap-2 mb-1">
+              <h3 className="fd text-2xl font-extrabold">Hitung estimasi</h3>
+              {(catName || catNote || checkIn || checkOut || catCount > 1 || antarJemput || grooming) && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="text-xs font-bold text-slate-400 hover:text-rose-500 transition-colors"
+                >
+                  Reset form
+                </button>
+              )}
+            </div>
             <p className="text-sm text-slate-500 mb-6">
-              Pilih tanggal, totalnya langsung muncul.
+              Isi data anabul &amp; tanggal, totalnya langsung muncul.
             </p>
+
+            {/* Input Profil Anabul (useState + useEffect localStorage) */}
+            <div className="grid sm:grid-cols-2 gap-4 mb-5">
+              <label className="lbl">
+                Nama anabul (opsional)
+                <input
+                  type="text"
+                  placeholder="Contoh: Mozzy"
+                  value={catName}
+                  onChange={(e) => setCatName(e.target.value)}
+                  className="inp"
+                />
+              </label>
+              <label className="lbl">
+                Catatan khusus
+                <input
+                  type="text"
+                  placeholder="Misal: Alergi ayam / pemalu"
+                  value={catNote}
+                  onChange={(e) => setCatNote(e.target.value)}
+                  className="inp"
+                />
+              </label>
+            </div>
+
             <div className="grid grid-cols-2 gap-4 mb-5">
               <label className="lbl">
                 Check-in
@@ -131,6 +193,7 @@ export default function Hargakalkulator() {
                 />
               </label>
             </div>
+
             <div className="flex items-center justify-between mb-5">
               <span className="text-sm font-bold text-slate-700">Jumlah kucing</span>
               <div className="flex items-center gap-3">
@@ -153,6 +216,7 @@ export default function Hargakalkulator() {
                 </button>
               </div>
             </div>
+
             <div className="grid sm:grid-cols-2 gap-3 mb-6">
               <label className="chip">
                 <input
@@ -179,6 +243,11 @@ export default function Hargakalkulator() {
                 </p>
               ) : (
                 <>
+                  {catName.trim() && (
+                    <p className="pb-2 mb-2 border-b border-emerald-200/70 font-bold text-emerald-900">
+                      🐱 Paket menginap untuk <span className="underline">{catName.trim()}</span>
+                    </p>
+                  )}
                   <div className="flex justify-between py-1">
                     <span>
                       Weekday: {est.wd} malam × {catCount} kucing
@@ -201,8 +270,7 @@ export default function Hargakalkulator() {
                     <b className="fd text-3xl text-emerald-700">{formatRp(est.total)}</b>
                   </div>
                   <p className="text-xs text-slate-500 mt-2">
-                    Antar-jemput dan grooming di luar promo dikonfirmasi admin lewat
-                    WhatsApp.
+                    Data otomatis tersimpan di browser ini.
                   </p>
                 </>
               )}

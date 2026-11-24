@@ -1,15 +1,27 @@
-import Navbar from './component/navbar';
-import Hero from './component/hero';
-import Fitur from './component/fitur';
-import Rutinitas from './component/rutinitas';
-import Hargakalkulator from './component/Hargakalkulator';
-import SyaratBooking from './component/syaratBooking';
-import Faq from './component/Faq';
-import Footer from './component/Footer';
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import Navbar from "./component/navbar";
+import Hero from "./component/hero";
+import Fitur from "./component/fitur";
+import Rutinitas from "./component/rutinitas";
+import Hargakalkulator from "./component/Hargakalkulator";
+import SyaratBooking from "./component/syaratBooking";
+import Faq from "./component/Faq";
+import Footer from "./component/Footer";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
   return (
-    <div className="bg-white antialiased overflow-x-hidden">
+    <div className="bg-white antialiased overflow-x-hidden flex flex-col min-h-screen">
+      <ScrollToTop />
+
       {/* Definisi SVG Ikon & Kucing */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <defs>
@@ -44,12 +56,46 @@ export default function App() {
       </svg>
 
       <Navbar />
-      <Hero />
-      <Fitur />
-      <Rutinitas />
-      <Hargakalkulator />
-      <SyaratBooking />
-      <Faq />
+
+      <main className="flex-1">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+                <Fitur />
+                <Rutinitas />
+              </>
+            }
+          />
+          <Route
+            path="/harga"
+            element={
+              <div className="pt-12">
+                <Hargakalkulator />
+              </div>
+            }
+          />
+          <Route
+            path="/syarat"
+            element={
+              <div className="pt-28">
+                <SyaratBooking />
+              </div>
+            }
+          />
+          <Route
+            path="/faq"
+            element={
+              <div className="pt-12">
+                <Faq />
+              </div>
+            }
+          />
+        </Routes>
+      </main>
+
       <Footer />
     </div>
   );
