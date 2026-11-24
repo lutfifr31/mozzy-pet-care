@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-const WA_NUMBER = "";
+const WA_NUMBER = "6285776486667";
 const WA_TEXT = "Halo Momozzy Care, aku mau tanya ketersediaan kamar untuk kucingku.";
 
 export default function Footer() {
