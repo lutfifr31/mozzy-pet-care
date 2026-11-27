@@ -6,6 +6,7 @@ const WA_TEXT = "Halo Momozzy Care, aku mau tanya ketersediaan kamar untuk kucin
 
 const NAV_LINKS = [
   { to: "/", label: "Beranda" },
+  { to: "/booking", label: "🐾 Booking Hewan" },
   { to: "/harga", label: "Harga & Kalkulator" },
   { to: "/syarat", label: "Syarat & Booking" },
   { to: "/faq", label: "FAQ" },

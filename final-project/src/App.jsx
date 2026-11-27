@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import Navbar from "./component/navbar";
+import Navbar from "./component/Navbar";
 import Hero from "./component/hero";
 import Fitur from "./component/fitur";
 import Rutinitas from "./component/rutinitas";
@@ -8,6 +8,7 @@ import Hargakalkulator from "./component/Hargakalkulator";
 import SyaratBooking from "./component/syaratBooking";
 import Faq from "./component/Faq";
 import Footer from "./component/Footer";
+import PetBooking from "./component/PetBooking"; // <-- Tambahkan import ini
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -22,7 +23,7 @@ export default function App() {
     <div className="bg-white antialiased overflow-x-hidden flex flex-col min-h-screen">
       <ScrollToTop />
 
-      {/* Definisi SVG Ikon & Kucing */}
+      {/* Definisi SVG Ikon & Kucing (tetap dipertahankan) */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <defs>
           <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
@@ -76,6 +77,10 @@ export default function App() {
                 <Hargakalkulator />
               </div>
             }
+          />
+          <Route
+            path="/booking"
+            element={<PetBooking />}
           />
           <Route
             path="/syarat"

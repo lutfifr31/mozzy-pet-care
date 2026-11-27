@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import catVideo from "../assets/cat-animasi.mp4";
 
 const WA_NUMBER = "6285776486667";
 const WA_TEXT = "Halo Momozzy Care, aku mau tanya ketersediaan kamar untuk kucingku.";
@@ -38,26 +39,23 @@ export default function Hero() {
             <li className="flex items-center gap-1.5"><span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">✓</span> Update foto/video tiap hari</li>
           </ul>
         </div>
+
+        {/* Kotak Video Animasi dengan object-cover yang difokuskan ke sisi kiri-tengah */}
         <div className="relative">
-          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kucing nyaman di kamar Momozzy Care" className="float rounded-[3rem] shadow-2xl shadow-emerald-900/10 w-full h-[440px] border-4 border-white">
-            <rect width="400" height="320" fill="#D1FAE5" />
-            <rect x="272" y="40" width="92" height="106" rx="12" fill="#BAE6FD" stroke="#fff" strokeWidth="8" />
-            <path d="M318 40v106M272 93h92" stroke="#fff" strokeWidth="5" />
-            <circle cx="296" cy="66" r="10" fill="#FDE68A" />
-            <rect y="276" width="400" height="44" fill="#A7F3D0" />
-            <ellipse cx="200" cy="278" rx="118" ry="16" fill="#34D399" />
-            <path d="M92 120c-10-12-26 2-14 14l14 12 14-12c12-12-4-26-14-14z" fill="#FDA4AF" />
-            <g transform="translate(-30 -20) scale(1.15)">
-              <use href="#cat" />
-              <use href="#nw" />
-              <path d="M176 118q8-9 16 0M208 118q8-9 16 0" stroke="#5b3a1e" strokeWidth="4" fill="none" strokeLinecap="round" />
-              <path d="M200 139q-5 8-12 4M200 139q5 8 12 4" stroke="#5b3a1e" strokeWidth="3" fill="none" strokeLinecap="round" />
-            </g>
-          </svg>
-          <div className="absolute -bottom-6 left-6 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl px-5 py-3 text-sm font-extrabold border border-emerald-100 flex items-center gap-2.5">
-            <span className="text-xl">📸</span> <span>Update foto/video tiap hari</span>
+          <div className="float rounded-[3rem] shadow-2xl shadow-emerald-900/10 w-full h-[440px] border-4 border-white overflow-hidden bg-emerald-100">
+            <video
+              src={catVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover object-left"
+            />
           </div>
-          <div className="absolute -top-4 right-6 bg-emerald-950 text-white rounded-2xl shadow-xl px-5 py-3 text-sm font-extrabold flex items-center gap-2.5 border border-emerald-800">
+          <div className="absolute -bottom-6 left-6 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl px-5 py-3 text-sm font-extrabold border border-emerald-100 flex items-center gap-2.5 z-20">
+            <span className="text-xl">📸</span> <span>Foto &amp; video dikirim ke owner</span>
+          </div>
+          <div className="absolute -top-4 right-6 bg-emerald-950 text-white rounded-2xl shadow-xl px-5 py-3 text-sm font-extrabold flex items-center gap-2.5 border border-emerald-800 z-20">
             <span className="text-xl">❄️</span> <span>AC &amp; CCTV 24 Jam</span>
           </div>
         </div>
