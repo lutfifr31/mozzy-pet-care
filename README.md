@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="final-project/public/momozzy-hero.svg" alt="MomozzyCare Cat Hotel & Boarding" width="100%">
+  <img src="public/momozzy-hero.svg" alt="MomozzyCare Cat Hotel & Boarding" width="100%">
 </div>
 
 <h1 align="center">MomozzyCare — Cat Hotel & Boarding</h1>
@@ -60,3 +60,17 @@ flowchart LR
     style D fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#022c22
     style E fill:#10b981,stroke:#047857,stroke-width:2px,color:#ffffff
     style F fill:#022c22,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+```
+
+## Menjalankan di Lokal
+
+```bash
+npm install
+npm run dev
+```
+
+Untuk membuat build produksi:
+
+```bash
+npm run build
+```
