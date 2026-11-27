@@ -1,145 +1,118 @@
 import React, { useState, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
 
-const WA_NUMBER = "6285776486667";
-const WA_TEXT = "Halo Momozzy Care, aku mau tanya ketersediaan kamar untuk kucingku.";
-
-const NAV_LINKS = [
+const MENU_ITEMS = [
   { to: "/", label: "Beranda" },
-  { to: "/booking", label: "🐾 Booking Hewan" },
-  { to: "/harga", label: "Harga & Kalkulator" },
-  { to: "/syarat", label: "Syarat & Booking" },
+  { to: "/fasilitas", label: "Fasilitas" },
+  { to: "/galeri", label: "Galeri" },
+  { to: "/harga", label: "Harga" },
+  { to: "/booking", label: "Booking" },
+  { to: "/pantau", label: "Pantau Anabul" },
+  { to: "/syarat", label: "Syarat" },
   { to: "/faq", label: "FAQ" },
+  { to: "/kontak", label: "Kontak" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isOpenNow, setIsOpenNow] = useState(true);
-
-  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`;
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(h > 0 ? (y / h) * 100 : 0);
-      setScrolled(y > 20);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const checkOperationalHours = () => {
-      const hour = new Date().getHours();
-      setIsOpenNow(hour >= 8 && hour < 20);
-    };
-
-    checkOperationalHours();
-    const timer = setInterval(checkOperationalHours, 60000);
-    return () => clearInterval(timer);
-  }, []);
+    setMobileOpen(false);
+  }, [location.pathname]);
 
   return (
     <nav
       id="nav"
-      className={`fixed w-full top-0 z-50 px-6 md:px-12 transition-all ${
+      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "s bg-white/90 backdrop-blur-md shadow-[0_1px_0_#e2e8f0] py-[0.7rem]"
-          : "py-4 bg-white/70 backdrop-blur-sm"
+          ? "s"
+          : "bg-white/80 backdrop-blur-md py-4 border-b border-emerald-50"
       }`}
     >
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <Link to="/" className="flex items-center gap-3" aria-label="Momozzy Care">
-          <svg className="w-10 h-10 shrink-0" aria-hidden="true">
-            <use href="#logo-mark" />
-          </svg>
-          <span className="leading-none">
-            <span className="block text-xl font-extrabold tracking-tight">
+      <div className="max-w-7xl mx-auto px-4 md:px-10 flex items-center justify-between gap-4">
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2.5 shrink-0">
+          <span className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow-md shadow-emerald-500/20">
+            🐾
+          </span>
+          <div className="leading-tight">
+            <span className="fd text-lg md:text-xl font-extrabold text-emerald-950 block">
               Momozzy<span className="text-emerald-600">Care</span>
             </span>
-            <span className="block text-[11px] font-semibold mt-1 text-slate-500">
-              Cat Hotel &amp; Boarding
+            <span className="text-[11px] font-bold text-slate-400 block">
+              Cat &amp; Pet Hotel
             </span>
-          </span>
+          </div>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-          {NAV_LINKS.map((link) => (
+        {/* Menu Desktop */}
+        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+          {MENU_ITEMS.map((item) => (
             <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === "/"}
+              key={item.to}
+              to={item.to}
+              end={item.to === "/"}
               className={({ isActive }) =>
-                `nl hover:text-emerald-600 transition-colors ${
-                  isActive ? "on font-extrabold" : ""
+                `nl px-3 py-1.5 rounded-full text-xs xl:text-sm font-bold transition ${
+                  isActive
+                    ? "on"
+                    : "text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/60"
                 }`
               }
             >
-              {link.label}
+              {item.label}
             </NavLink>
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
-          <span
-            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border ${
-              isOpenNow
-                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                : "bg-slate-100 text-slate-600 border-slate-200"
-            }`}
-          >
-            <span
-              className={`w-2 h-2 rounded-full ${
-                isOpenNow ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
-              }`}
-            />
-            {isOpenNow ? "Buka • 08–20 WIB" : "Tutup • Chat 24 Jam"}
-          </span>
-
-          <a
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn px-5 py-2.5 text-sm"
-          >
+        {/* Tombol Kanan & Hamburger HP */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Link to="/booking" className="btn px-4 py-2.5 text-xs md:text-sm">
             Booking
-          </a>
+          </Link>
+
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden w-10 h-10 rounded-lg border border-slate-200 bg-white text-lg"
-            aria-label="Buka menu"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle Menu"
+            className="lg:hidden w-10 h-10 rounded-xl border-2 border-emerald-100 bg-white text-emerald-950 flex items-center justify-center font-extrabold text-lg"
           >
-            ☰
+            {mobileOpen ? "✕" : "☰"}
           </button>
         </div>
       </div>
 
-      {mobileMenuOpen && (
-        <div className="md:hidden mt-3 bg-white rounded-2xl border border-slate-200 p-4 grid gap-3 text-sm font-semibold">
-          {NAV_LINKS.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === "/"}
-              onClick={() => setMobileMenuOpen(false)}
-              className={({ isActive }) => (isActive ? "text-emerald-700 font-extrabold" : "")}
-            >
-              {link.label}
-            </NavLink>
-          ))}
+      {/* Dropdown Menu Mobile */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-white border-t border-emerald-100 px-6 py-4 shadow-xl">
+          <div className="grid grid-cols-2 gap-2">
+            {MENU_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) =>
+                  `px-4 py-2.5 rounded-xl text-sm font-bold ${
+                    isActive
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "text-slate-700 hover:bg-emerald-50"
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
         </div>
       )}
-
-      <div
-        className="absolute left-0 bottom-0 h-[3px] bg-emerald-500"
-        style={{ width: `${scrollProgress}%` }}
-      />
     </nav>
   );
 }
