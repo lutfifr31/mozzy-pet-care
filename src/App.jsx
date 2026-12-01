@@ -10,10 +10,10 @@ import PetBooking from "./component/PetBooking.jsx";
 import Faq from "./component/Faq.jsx";
 import Footer from "./component/Footer.jsx";
 import PromoBanner from "./component/PromoBanner.jsx";
-import FasilitasPage from "./component/FasilitasPage.jsx";
-import GaleriPage from "./component/GaleriPage.jsx";
-import PantauAnabulPage from "./component/PantauAnabulPage.jsx";
-import KontakPage from "./component/KontakPage.jsx";
+import FasilitasPage from "./page/FasilitasPage.jsx";
+import GaleriPage from "./page/GaleriPage.jsx";
+import PantauAnabulPage from "./page/PantauAnabulPage.jsx";
+import KontakPage from "./page/KontakPage.jsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();

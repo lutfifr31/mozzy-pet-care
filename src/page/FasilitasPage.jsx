@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import Fitur from "./fitur.jsx";
-import Rutinitas from "./rutinitas.jsx";
+import Fitur from "../component/fitur.jsx";
+import Rutinitas from "../component/rutinitas.jsx";
 
 const KATEGORI_FASILITAS = ["Semua", "Kamar & AC", "Kebersihan", "Pemantauan"];
 
