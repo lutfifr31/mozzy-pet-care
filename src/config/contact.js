@@ -7,7 +7,7 @@ export const CABANG_WA = {
   bogor: {
     nama: "Cabang Kedua — Bojong Gede, Bogor",
     alamat: "Jl. Raya Bojong Gede No. 15, Kabupaten Bogor",
-    nomor: "6281234567890", // ganti pakai nomor admin cabang kedua
+    nomor: "6281234567890",
   },
 };
 
