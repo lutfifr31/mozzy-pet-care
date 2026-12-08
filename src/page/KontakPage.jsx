@@ -1,21 +1,23 @@
 import React, { useState } from "react";
-
-const WA_NUMBER = "6285776486667";
+import { CABANG_WA } from "../config/contact";
 
 export default function KontakPage() {
+  const [cabang, setCabang] = useState("sudirman");
   const [nama, setNama] = useState("");
   const [jenisHewan, setJenisHewan] = useState("Kucing");
   const [pesan, setPesan] = useState("");
   const [terkirim, setTerkirim] = useState(false);
 
+  const infoCabang = CABANG_WA[cabang] || CABANG_WA.sudirman;
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setTerkirim(true);
-    const teksWa = `Halo Momozzy Care! Saya ${
+    const teksWa = `Halo Momozzy Care (${infoCabang.nama})! Saya ${
       nama || "Calon Tamu"
     } ingin bertanya mengenai penitipan ${jenisHewan}.\n\nPesan: ${pesan}`;
     window.open(
-      `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(teksWa)}`,
+      `https://wa.me/${infoCabang.nomor}?text=${encodeURIComponent(teksWa)}`,
       "_blank",
       "noopener,noreferrer"
     );
@@ -36,19 +38,25 @@ export default function KontakPage() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-8 items-start">
-        {/* Info Cabang & Jam Operasional */}
         <div className="space-y-6">
           <div className="bg-emerald-950 text-white rounded-3xl p-8 shadow-xl">
             <h2 className="text-2xl font-extrabold mb-6">
-              Informasi Cabang Utama
+              Informasi Cabang Terpilih
             </h2>
             <ul className="space-y-5 text-sm">
+              <li className="flex items-start gap-3.5">
+                <span className="text-xl">🏨</span>
+                <div>
+                  <p className="font-extrabold text-amber-300">Cabang</p>
+                  <p className="text-emerald-100 mt-0.5">{infoCabang.nama}</p>
+                </div>
+              </li>
               <li className="flex items-start gap-3.5">
                 <span className="text-xl">📍</span>
                 <div>
                   <p className="font-extrabold text-amber-300">Alamat Lengkap</p>
                   <p className="text-emerald-100 mt-0.5 leading-relaxed">
-                    Jl. Jend. Sudirman Kav. 28, Setiabudi, Jakarta Selatan, DKI Jakarta 12920
+                    {infoCabang.alamat}
                   </p>
                 </div>
               </li>
@@ -67,20 +75,9 @@ export default function KontakPage() {
                 <span className="text-xl">💬</span>
                 <div>
                   <p className="font-extrabold text-amber-300">
-                    WhatsApp Admin &amp; Darurat 24 Jam
+                    WhatsApp Admin Cabang
                   </p>
-                  <p className="text-emerald-100 mt-0.5">+62 857-7648-6667</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-3.5">
-                <span className="text-xl">🚗</span>
-                <div>
-                  <p className="font-extrabold text-amber-300">
-                    Layanan Antar-Jemput (Pet Taxi)
-                  </p>
-                  <p className="text-emerald-100 mt-0.5">
-                    Tersedia untuk wilayah Jakarta Selatan, Depok, dan sekitarnya menggunakan pet cargo ber-AC.
-                  </p>
+                  <p className="text-emerald-100 mt-0.5">+{infoCabang.nomor}</p>
                 </div>
               </li>
             </ul>
@@ -96,7 +93,6 @@ export default function KontakPage() {
           </div>
         </div>
 
-        {/* Form Konsultasi Cepat */}
         <form
           onSubmit={handleSubmit}
           className="bg-white rounded-3xl p-8 border-2 border-emerald-100 shadow-lg space-y-5"
@@ -106,8 +102,23 @@ export default function KontakPage() {
               Kirim Pertanyaan Cepat
             </h2>
             <p className="text-sm text-slate-500 mt-1">
-              Isi form di bawah ini untuk langsung terhubung ke WhatsApp admin.
+              Pilih cabang tujuan lalu isi form untuk langsung terhubung ke WhatsApp admin.
             </p>
+          </div>
+
+          <div>
+            <label className="lbl">Pilih Lokasi Cabang</label>
+            <select
+              value={cabang}
+              onChange={(e) => setCabang(e.target.value)}
+              className="inp"
+            >
+              {Object.entries(CABANG_WA).map(([key, data]) => (
+                <option key={key} value={key}>
+                  {data.nama}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>
@@ -148,12 +159,12 @@ export default function KontakPage() {
           </div>
 
           <button type="submit" className="btn w-full py-4 text-base">
-            💬 Kirim Pesan via WhatsApp
+            💬 Kirim Pesan ke Admin Cabang
           </button>
 
           {terkirim && (
             <p className="text-center text-xs font-extrabold text-emerald-700 bg-emerald-50 py-2.5 rounded-xl">
-              ✅ Membuka WhatsApp... Terima kasih telah menghubungi Momozzy Care!
+              ✅ Membuka WhatsApp {infoCabang.nama}...
             </p>
           )}
         </form>

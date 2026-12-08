@@ -1,84 +1,84 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import catImage from "../assets/momozzy.jpg";
-
-const WA_NUMBER = "6285776486667";
-const WA_TEXT = "Halo Momozzy Care, aku mau tanya ketersediaan kamar untuk anabulku.";
+import momozzyImg from "../assets/momozzy.jpg";
+import { DEFAULT_WA } from "../config/contact";
 
 export default function Hero() {
-  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`;
+  const pesanTanya =
+    "Halo Momozzy Care, aku mau konsultasi soal penitipan anabulku.";
+  const waHref = `https://wa.me/${DEFAULT_WA}?text=${encodeURIComponent(
+    pesanTanya
+  )}`;
 
   return (
-    <header className="relative pt-32 pb-20 px-6 md:px-12 bg-gradient-to-b from-emerald-50/80 via-teal-50/30 to-white overflow-hidden">
-      <div className="absolute top-10 left-10 w-72 h-72 bg-amber-200/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+    <section className="pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto">
+      <div className="grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-6 shadow-sm">
-            🐾 Hotel &amp; Penitipan Hewan Premium di Jakarta
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-5">
+            🏨 CAT &amp; PET HOTEL PRIVAT • JAKARTA &amp; BOGOR
           </span>
-          <h1 className="fd text-5xl md:text-7xl font-extrabold leading-[1.08] text-emerald-950 mb-6">
-            Fasilitas aman,{" "}
-            <span className="text-emerald-600 underline decoration-wavy decoration-amber-300">
-              tanpa was-was.
-            </span>
+
+          <h1 className="fd text-4xl sm:text-5xl md:text-6xl font-extrabold text-emerald-950 leading-[1.12] mb-6">
+            Liburan tenang, anabul nyaman serasa di{" "}
+            <span className="text-emerald-600">rumah sendiri</span>
           </h1>
-          <p className="text-lg text-slate-600 mb-8 leading-relaxed max-w-lg font-medium">
-            Setiap anabul dipantau harian di kamar privat masing-masing—tidak dicampur hewan lain, jadi bebas stres dan aman dari penularan penyakit. Dijamin dirawat seperti keluarga sendiri! 🐱✨
+
+          <p className="text-slate-600 text-base md:text-lg leading-relaxed mb-8 max-w-xl font-medium">
+            1 kamar privat khusus 1 anabul tanpa kandang campur. Full AC 24 jam, air purifier HEPA, playtime harian, serta laporan foto &amp; video setiap pagi dan sore.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 mb-8">
+
+          <div className="flex flex-wrap gap-3.5 mb-10">
+            <Link to="/booking" className="btn px-7 py-4 text-sm md:text-base">
+              📅 Booking Kamar Sekarang
+            </Link>
             <a
-              href={waUrl}
+              href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn px-8 py-4 text-base shadow-lg shadow-emerald-500/25"
+              className="btn btn-o px-7 py-4 text-sm md:text-base"
             >
-              💬 Booking via WhatsApp
+              💬 Tanya Admin via WA
             </a>
-            <Link to="/harga" className="btn btn-o px-8 py-4 text-base">
-              🧮 Hitung estimasi biaya
-            </Link>
           </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-700 font-bold">
-            <li className="flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
-                ✓
-              </span>{" "}
-              Dipantau harian
-            </li>
-            <li className="flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
-                ✓
-              </span>{" "}
-              Kamar privat (tidak dicampur)
-            </li>
-            <li className="flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
-                ✓
-              </span>{" "}
-              Update foto/video tiap hari
-            </li>
-          </ul>
+
+          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-emerald-100 max-w-md">
+            <div>
+              <p className="fd text-2xl font-extrabold text-emerald-950">100%</p>
+              <p className="text-xs font-bold text-slate-500">Kamar Privat</p>
+            </div>
+            <div>
+              <p className="fd text-2xl font-extrabold text-emerald-950">24 Jam</p>
+              <p className="text-xs font-bold text-slate-500">AC &amp; CCTV</p>
+            </div>
+            <div>
+              <p className="fd text-2xl font-extrabold text-emerald-950">2x/Hari</p>
+              <p className="text-xs font-bold text-slate-500">Update Video</p>
+            </div>
+          </div>
         </div>
 
-        {/* Kotak Gambar Utama */}
         <div className="relative">
-          <div className="float rounded-[3rem] shadow-2xl shadow-emerald-900/10 w-full h-[440px] border-4 border-white overflow-hidden bg-emerald-100 flex items-center justify-center">
+          <div className="rounded-[2.5rem] overflow-hidden border-4 border-emerald-100 shadow-2xl bg-emerald-50">
             <img
-              src={catImage}
-              alt="Ilustrasi Kucing Momozzy Care"
-              className="w-full h-full object-cover object-center"
+              src={momozzyImg}
+              alt="Momo dan Mozzy bersantai di kamar Momozzy Care"
+              className="w-full h-[380px] sm:h-[440px] object-cover"
             />
           </div>
-          <div className="absolute -bottom-6 left-6 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl px-5 py-3 text-sm font-extrabold border border-emerald-100 flex items-center gap-2.5 z-20">
-            <span className="text-xl">📸</span> <span>Update foto/video tiap hari</span>
-          </div>
-          <div className="absolute -top-4 right-6 bg-emerald-950 text-white rounded-2xl shadow-xl px-5 py-3 text-sm font-extrabold flex items-center gap-2.5 border border-emerald-800 z-20">
-            <span className="text-xl">❄️</span> <span>AC &amp; CCTV 24 Jam</span>
+
+          <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 bg-white border-2 border-emerald-100 rounded-2xl px-5 py-3.5 shadow-xl flex items-center gap-3">
+            <span className="text-2xl">✨</span>
+            <div>
+              <p className="text-xs font-extrabold text-emerald-950">
+                Gratis Full Grooming
+              </p>
+              <p className="text-[11px] font-bold text-slate-500">
+                Untuk menginap lebih dari 7 malam
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </header>
+    </section>
   );
 }

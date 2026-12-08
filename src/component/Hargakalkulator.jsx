@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { CABANG_WA } from "../config/contact";
 
-const WA_NUMBER = "6285776486667";
-const WA_TEXT = "Halo Momozzy Care, aku mau tanya ketersediaan kamar untuk kucingku.";
 const PRICE = { weekday: 50000, weekend: 65000 };
 const WEEKEND_NIGHTS = [5, 6];
 
@@ -10,16 +9,37 @@ export default function Hargakalkulator() {
     .toISOString()
     .slice(0, 10);
 
-  // useState: menyimpan input kalkulator & profil anabul
-  const [catName, setCatName] = useState(() => localStorage.getItem("momozzy_name") || "");
-  const [catNote, setCatNote] = useState(() => localStorage.getItem("momozzy_note") || "");
-  const [checkIn, setCheckIn] = useState(() => localStorage.getItem("momozzy_ci") || "");
-  const [checkOut, setCheckOut] = useState(() => localStorage.getItem("momozzy_co") || "");
-  const [catCount, setCatCount] = useState(() => Number(localStorage.getItem("momozzy_cn")) || 1);
-  const [antarJemput, setAntarJemput] = useState(() => localStorage.getItem("momozzy_aj") === "true");
-  const [grooming, setGrooming] = useState(() => localStorage.getItem("momozzy_gr") === "true");
+  // useState: menyimpan pilihan cabang, input kalkulator, & profil anabul
+  const [cabang, setCabang] = useState(
+    () => localStorage.getItem("momozzy_cabang") || "sudirman"
+  );
+  const [catName, setCatName] = useState(
+    () => localStorage.getItem("momozzy_name") || ""
+  );
+  const [catNote, setCatNote] = useState(
+    () => localStorage.getItem("momozzy_note") || ""
+  );
+  const [checkIn, setCheckIn] = useState(
+    () => localStorage.getItem("momozzy_ci") || ""
+  );
+  const [checkOut, setCheckOut] = useState(
+    () => localStorage.getItem("momozzy_co") || ""
+  );
+  const [catCount, setCatCount] = useState(
+    () => Number(localStorage.getItem("momozzy_cn")) || 1
+  );
+  const [antarJemput, setAntarJemput] = useState(
+    () => localStorage.getItem("momozzy_aj") === "true"
+  );
+  const [grooming, setGrooming] = useState(
+    () => localStorage.getItem("momozzy_gr") === "true"
+  );
 
-  const waUrl = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  const selectedCabang = CABANG_WA[cabang] || CABANG_WA.sudirman;
+  const defaultWaText = `Halo Momozzy Care (${selectedCabang.nama}), aku mau tanya ketersediaan kamar untuk kucingku.`;
+
+  const waUrl = (text) =>
+    `https://wa.me/${selectedCabang.nomor}?text=${encodeURIComponent(text)}`;
   const formatRp = (n) => "Rp" + n.toLocaleString("id-ID");
 
   const calculateEstimate = () => {
@@ -43,6 +63,7 @@ export default function Hargakalkulator() {
 
     const waMessage =
       `Halo Momozzy Care, aku mau booking.` +
+      `\nCabang: ${selectedCabang.nama}` +
       (catName.trim() ? `\nNama anabul: ${catName.trim()}` : "") +
       `\nCheck-in: ${checkIn}\nCheck-out: ${checkOut} (${nights} malam)\nJumlah kucing: ${catCount}\nEstimasi: ${formatRp(total)}` +
       (extra.length ? `\nTambahan: ${extra.join(", ")}` : "") +
@@ -53,9 +74,11 @@ export default function Hargakalkulator() {
   };
 
   const est = calculateEstimate();
+  const estTotal = est ? est.total : 0;
 
-  // useEffect: sinkronisasi ke localStorage, validasi tanggal, & update judul tab browser
+  // useEffect: hanya bergantung pada nilai primitif (bukan objek `est`)
   useEffect(() => {
+    localStorage.setItem("momozzy_cabang", cabang);
     localStorage.setItem("momozzy_name", catName);
     localStorage.setItem("momozzy_note", catNote);
     localStorage.setItem("momozzy_ci", checkIn);
@@ -64,19 +87,34 @@ export default function Hargakalkulator() {
     localStorage.setItem("momozzy_aj", String(antarJemput));
     localStorage.setItem("momozzy_gr", String(grooming));
 
-    if (checkIn && checkOut && checkOut <= checkIn) {
-      setCheckOut("");
-    }
-
-    if (est) {
+    if (estTotal > 0) {
       const targetName = catName.trim() ? ` (${catName.trim()})` : "";
-      document.title = `Estimasi ${formatRp(est.total)}${targetName} - Momozzy Care`;
+      document.title = `Estimasi ${formatRp(estTotal)}${targetName} - Momozzy Care`;
     } else {
       document.title = "Momozzy Pet Care - Hotel & Penitipan Kucing Premium";
     }
-  }, [catName, catNote, checkIn, checkOut, catCount, antarJemput, grooming, est]);
+  }, [
+    cabang,
+    catName,
+    catNote,
+    checkIn,
+    checkOut,
+    catCount,
+    antarJemput,
+    grooming,
+    estTotal,
+  ]);
+
+  const handleCheckInChange = (e) => {
+    const newCheckIn = e.target.value;
+    setCheckIn(newCheckIn);
+    if (checkOut && newCheckIn && checkOut <= newCheckIn) {
+      setCheckOut("");
+    }
+  };
 
   const handleReset = () => {
+    setCabang("sudirman");
     setCatName("");
     setCatNote("");
     setCheckIn("");
@@ -120,7 +158,7 @@ export default function Hargakalkulator() {
               <li>✓ Akses dokter hewan bila ada gejala</li>
             </ul>
             <a
-              href={waUrl(WA_TEXT)}
+              href={waUrl(defaultWaText)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn w-full py-4"
@@ -132,7 +170,14 @@ export default function Hargakalkulator() {
           <div className="border-2 border-emerald-200 rounded-[2rem] p-8 md:p-10 bg-white">
             <div className="flex items-start justify-between gap-2 mb-1">
               <h3 className="fd text-2xl font-extrabold">Hitung estimasi</h3>
-              {(catName || catNote || checkIn || checkOut || catCount > 1 || antarJemput || grooming) && (
+              {(cabang !== "sudirman" ||
+                catName ||
+                catNote ||
+                checkIn ||
+                checkOut ||
+                catCount > 1 ||
+                antarJemput ||
+                grooming) && (
                 <button
                   type="button"
                   onClick={handleReset}
@@ -143,10 +188,28 @@ export default function Hargakalkulator() {
               )}
             </div>
             <p className="text-sm text-slate-500 mb-6">
-              Isi data anabul &amp; tanggal, totalnya langsung muncul.
+              Pilih cabang, isi data anabul &amp; tanggal, totalnya langsung muncul.
             </p>
 
-            {/* Input Profil Anabul (useState + useEffect localStorage) */}
+            {/* Pilihan Cabang (Soal #4) */}
+            <div className="mb-5">
+              <label className="lbl">
+                Lokasi Cabang
+                <select
+                  value={cabang}
+                  onChange={(e) => setCabang(e.target.value)}
+                  className="inp"
+                >
+                  {Object.entries(CABANG_WA).map(([key, data]) => (
+                    <option key={key} value={key}>
+                      {data.nama}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            {/* Input Profil Anabul */}
             <div className="grid sm:grid-cols-2 gap-4 mb-5">
               <label className="lbl">
                 Nama anabul (opsional)
@@ -177,7 +240,7 @@ export default function Hargakalkulator() {
                   type="date"
                   min={todayIso}
                   value={checkIn}
-                  onChange={(e) => setCheckIn(e.target.value)}
+                  onChange={handleCheckInChange}
                   className="inp"
                 />
               </label>
@@ -278,7 +341,7 @@ export default function Hargakalkulator() {
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href={waUrl(est ? est.waMessage : WA_TEXT)}
+              href={waUrl(est ? est.waMessage : defaultWaText)}
               className="btn w-full py-4 mt-5"
             >
               Kirim estimasi via WhatsApp

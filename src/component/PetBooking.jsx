@@ -1,260 +1,310 @@
 import React, { useState, useEffect } from "react";
+import { CABANG_WA } from "../config/contact";
 
-// Data Jenis Hewan & Harganya per Kelas (Reguler, VIP, VVIP)
-const PET_TYPES = [
-  { id: "kucing", name: "Kucing", emoji: "🐱", bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-800", basePrice: 50000, desc: "Satu kamar khusus anti-stres, AC & CCTV 24 jam." },
-  { id: "anjing", name: "Anjing", emoji: "🐶", bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-800", basePrice: 75000, desc: "Area halaman bermain luas, berjalan pagi & sore." },
-  { id: "kelinci", name: "Kelinci", emoji: "🐰", bg: "bg-rose-50", border: "border-rose-200", text: "text-rose-800", basePrice: 40000, desc: "Kandang luas dengan pasokan rumput Timothy & wortel segar." },
-  { id: "hamster", name: "Hamster", emoji: "🐹", bg: "bg-orange-50", border: "border-orange-200", text: "text-orange-800", basePrice: 25000, desc: "Terrarium nyaman lengkap dengan mainan terowongan & serbuk kayu." },
-  { id: "ikan", name: "Ikan Hias", emoji: "🐠", bg: "bg-sky-50", border: "border-sky-200", text: "text-sky-800", basePrice: 30000, desc: "Akuarium khusus dengan filter air otomatis & kontrol suhu." },
-];
-
-const ROOM_CLASSES = [
-  { 
-    id: "reguler", 
-    name: "Reguler Room", 
-    multiplier: 1, 
-    badge: "Standar Nyaman", 
-    color: "border-slate-200 bg-white", 
-    facilities: ["Ruang kandang khusus hewan", "Makanan & air minum berkualitas", "Tempat buang kotoran / litter box rutin dibersihkan"] 
-  },
-  { 
-    id: "vip", 
-    name: "VIP Room", 
-    multiplier: 1.5, 
-    badge: "Paling Populer ⭐", 
-    color: "border-emerald-300 bg-emerald-50/40", 
-    facilities: ["Ruang lebih luas & lega", "Area bermain harian (Playtime)", "Update foto & video kondisi 2× sehari", "Pembersihan kandang berkala"] 
-  },
-  { 
-    id: "vvip", 
-    name: "VVIP Room", 
-    multiplier: 2.2, 
-    badge: "Kemewahan Penuh 👑", 
-    color: "border-amber-300 bg-amber-50/40", 
-    facilities: ["Ruang hangat khusus ber-AC & Air Purifier", "Free Grooming & Spa mingguan", "CCTV privat 24 jam bisa dipantau dari HP", "Kasur ortopedi & menu makanan premium custom"] 
-  },
-];
-
-const WA_NUMBER = "6285776486667";
+const DEFAULT_PET = { name: "", type: "Kucing", breed: "", note: "" };
 
 export default function PetBooking() {
-  const [selectedPet, setSelectedPet] = useState(() => localStorage.getItem("momozzy_pet") || "kucing");
-  const [selectedRoom, setSelectedRoom] = useState(() => localStorage.getItem("momozzy_room") || "vip");
-  const [nights, setNights] = useState(() => Number(localStorage.getItem("momozzy_nights")) || 2);
-  const [petName, setPetName] = useState(() => localStorage.getItem("momozzy_petname") || "");
+  const todayIso = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4)
+    .toISOString()
+    .slice(0, 10);
+
+  const [cabang, setCabang] = useState(
+    () => localStorage.getItem("momozzy_book_cabang") || "sudirman"
+  );
+  const [ownerName, setOwnerName] = useState(
+    () => localStorage.getItem("momozzy_book_owner") || ""
+  );
+  const [checkIn, setCheckIn] = useState(
+    () => localStorage.getItem("momozzy_book_ci") || ""
+  );
+  const [checkOut, setCheckOut] = useState(
+    () => localStorage.getItem("momozzy_book_co") || ""
+  );
+  const [pets, setPets] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("momozzy_book_pets"));
+      return Array.isArray(saved) && saved.length > 0 ? saved : [{ ...DEFAULT_PET }];
+    } catch {
+      return [{ ...DEFAULT_PET }];
+    }
+  });
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const serializedPets = JSON.stringify(pets);
 
   useEffect(() => {
-    localStorage.setItem("momozzy_pet", selectedPet);
-    localStorage.setItem("momozzy_room", selectedRoom);
-    localStorage.setItem("momozzy_nights", String(nights));
-    localStorage.setItem("momozzy_petname", petName);
+    localStorage.setItem("momozzy_book_cabang", cabang);
+    localStorage.setItem("momozzy_book_owner", ownerName);
+    localStorage.setItem("momozzy_book_ci", checkIn);
+    localStorage.setItem("momozzy_book_co", checkOut);
+    localStorage.setItem("momozzy_book_pets", serializedPets);
+  }, [cabang, ownerName, checkIn, checkOut, serializedPets]);
 
-    const currentPetObj = PET_TYPES.find(p => p.id === selectedPet);
-    document.title = `Booking ${currentPetObj?.name || "Hewan"} (${selectedRoom.toUpperCase()}) - Momozzy Care`;
-  }, [selectedPet, selectedRoom, nights, petName]);
+  const handleCheckInChange = (e) => {
+    const val = e.target.value;
+    setCheckIn(val);
+    if (checkOut && val && checkOut <= val) {
+      setCheckOut("");
+    }
+  };
 
-  const activePet = PET_TYPES.find(p => p.id === selectedPet) || PET_TYPES[0];
-  const activeRoom = ROOM_CLASSES.find(r => r.id === selectedRoom) || ROOM_CLASSES[1];
+  const updatePet = (index, field, value) => {
+    setPets((prev) =>
+      prev.map((pet, idx) => (idx === index ? { ...pet, [field]: value } : pet))
+    );
+  };
 
-  const calculatedTotal = Math.round(activePet.basePrice * activeRoom.multiplier * nights);
-  const formatRp = (n) => "Rp" + n.toLocaleString("id-ID");
+  const addPet = () => {
+    if (pets.length >= 6) return;
+    setPets((prev) => [...prev, { ...DEFAULT_PET }]);
+  };
 
-  const waMessage = `Halo Momozzy Care, aku mau booking penitipan hewan.\n` +
-    `• Jenis Hewan: ${activePet.name} ${activePet.emoji}\n` +
-    (petName.trim() ? `• Nama Peliharaan: ${petName.trim()}\n` : ``) +
-    `• Kelas Kamar: ${activeRoom.name}\n` +
-    `• Durasi: ${nights} malam\n` +
-    `• Estimasi Biaya: ${formatRp(calculatedTotal)}\n` +
-    `Mohon info ketersediaan slotnya ya!`;
+  const removePet = (index) => {
+    if (pets.length <= 1) return;
+    setPets((prev) => prev.filter((_, idx) => idx !== index));
+  };
 
-  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+  const handleReset = () => {
+    setCabang("sudirman");
+    setOwnerName("");
+    setCheckIn("");
+    setCheckOut("");
+    setPets([{ ...DEFAULT_PET }]);
+    setErrorMsg("");
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!ownerName.trim() || !checkIn || !checkOut) {
+      setErrorMsg("Lengkapi nama pemilik, tanggal check-in, dan tanggal check-out.");
+      return;
+    }
+    if (checkOut <= checkIn) {
+      setErrorMsg("Tanggal check-out harus setelah tanggal check-in.");
+      return;
+    }
+    const emptyPet = pets.some((p) => !p.name.trim());
+    if (emptyPet) {
+      setErrorMsg("Isi semua nama anabul yang akan dititipkan.");
+      return;
+    }
+
+    setErrorMsg("");
+    const selectedCabang = CABANG_WA[cabang] || CABANG_WA.sudirman;
+
+    const daftarAnabul = pets
+      .map(
+        (p, idx) =>
+          `${idx + 1}. ${p.name.trim()} (${p.type}${
+            p.breed.trim() ? ` - ${p.breed.trim()}` : ""
+          })${p.note.trim() ? ` | Catatan: ${p.note.trim()}` : ""}`
+      )
+      .join("\n");
+
+    const pesan =
+      `Halo Momozzy Care, saya ingin reservasi penitipan:\n` +
+      `• Cabang: ${selectedCabang.nama}\n` +
+      `• Nama Pemilik: ${ownerName.trim()}\n` +
+      `• Check-in: ${checkIn}\n` +
+      `• Check-out: ${checkOut}\n` +
+      `• Jumlah Anabul: ${pets.length} ekor\n\n` +
+      `Detail Anabul:\n${daftarAnabul}\n\n` +
+      `Mohon konfirmasi ketersediaan kamarnya ya!`;
+
+    window.open(
+      `https://wa.me/${selectedCabang.nomor}?text=${encodeURIComponent(pesan)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
 
   return (
-    <div className="pt-32 pb-24 px-6 md:px-12 max-w-6xl mx-auto">
-      <div className="text-center max-w-2xl mx-auto mb-14">
-        <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600 bg-emerald-100 px-4 py-1.5 rounded-full inline-block mb-4">
-          Sistem Reservasi Multi-Hewan 🐾
-        </span>
-        <h1 className="fd text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">
-          Pilih Hewan &amp; Kelas Ruanganmu
-        </h1>
-        <p className="text-slate-600 text-base">
-          Setiap jenis hewan mendapatkan penanganan khusus, higienis, dan pengawasan langsung oleh tenaga berpengalaman.
-        </p>
-      </div>
-
-      {/* TAHAP 1: PILIH JENIS HEWAN */}
-      <div className="mb-12">
-        <h2 className="text-lg font-bold text-slate-800 mb-4">
-          1. Pilih Jenis Hewan Peliharaan
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-          {PET_TYPES.map((pet) => {
-            const isSelected = selectedPet === pet.id;
-            return (
-              <button
-                key={pet.id}
-                type="button"
-                onClick={() => setSelectedPet(pet.id)}
-                className={`p-5 rounded-2xl border-2 text-center transition-all duration-200 flex flex-col items-center justify-center gap-3 ${
-                  isSelected
-                    ? "border-emerald-600 bg-emerald-50/80 shadow-lg shadow-emerald-500/10 scale-105"
-                    : "border-slate-200 bg-white hover:border-emerald-300"
-                }`}
-              >
-                <span className="text-4xl filter drop-shadow-md">{pet.emoji}</span>
-                <div>
-                  <h3 className="font-extrabold text-slate-900">{pet.name}</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">Mulai {formatRp(pet.basePrice)}/mlm</p>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* TAHAP 2: PILIH KELAS KANDANG / RUANGAN */}
-      <div className="mb-12">
-        <h2 className="text-lg font-bold text-slate-800 mb-4">
-          2. Pilih Kelas Ruangan Pet Hotel ({activePet.name} {activePet.emoji})
-        </h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {ROOM_CLASSES.map((room) => {
-            const isSelected = selectedRoom === room.id;
-            const roomPrice = Math.round(activePet.basePrice * room.multiplier);
-            return (
-              <div
-                key={room.id}
-                onClick={() => setSelectedRoom(room.id)}
-                className={`p-6 rounded-3xl border-2 cursor-pointer transition-all duration-200 relative flex flex-col justify-between ${
-                  isSelected
-                    ? "border-emerald-600 bg-emerald-50/60 shadow-xl shadow-emerald-600/10 ring-2 ring-emerald-500/20"
-                    : "border-slate-200 bg-white hover:border-slate-300"
-                }`}
-              >
-                {isSelected && (
-                  <span className="absolute top-4 right-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-                    Dipilih ✓
-                  </span>
-                )}
-                <div>
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full inline-block mb-3">
-                    {room.badge}
-                  </span>
-                  <h3 className="fd text-2xl font-extrabold text-slate-900 mb-1">{room.name}</h3>
-                  <p className="text-2xl font-black text-emerald-700 mb-4">
-                    {formatRp(roomPrice)} <span className="text-xs font-normal text-slate-500">/ malam</span>
-                  </p>
-                  <ul className="space-y-2.5 text-sm text-slate-600 mb-6 border-t border-slate-100 pt-4">
-                    {room.facilities.map((fac, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-emerald-600 font-bold">✓</span>
-                        <span>{fac}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <button
-                  type="button"
-                  className={`w-full py-2.5 rounded-xl text-sm font-bold transition-colors ${
-                    isSelected ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                  }`}
-                >
-                  {isSelected ? "Kelas Aktif" : "Pilih Kelas Ini"}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* TAHAP 3: DETAIL TAMBAHAN & RINGKASAN ESTIMASI BIAYA */}
-      <div className="bg-emerald-950 text-white rounded-[2.5rem] p-8 md:p-12 shadow-2xl grid lg:grid-cols-2 gap-10 items-center">
-        <div>
-          <span className="bg-amber-400 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-full inline-block mb-3">
-            Ringkasan &amp; Konfirmasi
+    <section id="booking" className="py-24 px-6 md:px-12 bg-emerald-50/60">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-3">
+            RESERVASI ONLINE
           </span>
-          <h2 className="fd text-3xl md:text-4xl font-extrabold mb-3">
-            Siap titipkan {activePet.name} kesayangan?
+          <h2 className="fd text-3xl md:text-5xl font-extrabold text-emerald-950 mb-4">
+            Booking Kamar Anabul
           </h2>
-          <p className="text-emerald-100/80 text-sm leading-relaxed mb-6">
-            {activePet.desc} Semua fasilitas di kelas <b className="text-amber-300">{activeRoom.name}</b> sudah disesuaikan secara higienis.
+          <p className="text-slate-600 font-medium">
+            Bisa daftarkan lebih dari satu anabul sekaligus dalam satu form reservasi.
           </p>
+        </div>
 
-          <div className="space-y-4 max-w-md">
-            <label className="block text-xs font-bold text-emerald-200">
-              Nama Peliharaan (Opsional)
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white rounded-[2rem] p-7 md:p-10 border-2 border-emerald-100 shadow-lg space-y-6"
+        >
+          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <h3 className="fd text-xl font-extrabold text-emerald-950">
+              Data Pemilik &amp; Jadwal
+            </h3>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="text-xs font-bold text-slate-400 hover:text-rose-500 transition-colors"
+            >
+              Reset Form
+            </button>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <label className="lbl">
+              Lokasi Cabang
+              <select
+                value={cabang}
+                onChange={(e) => setCabang(e.target.value)}
+                className="inp"
+              >
+                {Object.entries(CABANG_WA).map(([key, data]) => (
+                  <option key={key} value={key}>
+                    {data.nama}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="lbl">
+              Nama Pemilik
               <input
                 type="text"
-                placeholder="Contoh: Miko / Brownie"
-                value={petName}
-                onChange={(e) => setPetName(e.target.value)}
-                className="mt-1.5 w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-emerald-300/50 font-semibold focus:outline-none focus:border-emerald-400"
+                required
+                placeholder="Masukkan nama lengkapmu"
+                value={ownerName}
+                onChange={(e) => setOwnerName(e.target.value)}
+                className="inp"
+              />
+            </label>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <label className="lbl">
+              Tanggal Check-in
+              <input
+                type="date"
+                required
+                min={todayIso}
+                value={checkIn}
+                onChange={handleCheckInChange}
+                className="inp"
               />
             </label>
 
-            <label className="block text-xs font-bold text-emerald-200">
-              Durasi Menginap
-              <div className="flex items-center gap-4 mt-2">
-                <button
-                  type="button"
-                  onClick={() => setNights(n => Math.max(1, n - 1))}
-                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-lg flex items-center justify-center transition"
-                >
-                  −
-                </button>
-                <b className="text-xl text-amber-300 font-extrabold">{nights} Malam</b>
-                <button
-                  type="button"
-                  onClick={() => setNights(n => Math.min(30, n + 1))}
-                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-lg flex items-center justify-center transition"
-                >
-                  +
-                </button>
-              </div>
+            <label className="lbl">
+              Tanggal Check-out
+              <input
+                type="date"
+                required
+                min={checkIn || todayIso}
+                value={checkOut}
+                onChange={(e) => setCheckOut(e.target.value)}
+                className="inp"
+              />
             </label>
           </div>
-        </div>
 
-        <div className="bg-white text-slate-900 rounded-3xl p-8 shadow-xl">
-          <h3 className="font-extrabold text-xl mb-4 pb-3 border-b border-slate-100 flex justify-between items-center">
-            <span>Rincian Biaya</span>
-            <span className="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-bold">
-              {activePet.emoji} {activePet.name}
-            </span>
-          </h3>
-          <div className="space-y-3 text-sm mb-6">
-            <div className="flex justify-between">
-              <span className="text-slate-500">Jenis Hewan &amp; Kelas:</span>
-              <span className="font-bold">{activePet.name} ({activeRoom.name})</span>
+          {/* Daftar Multi-Anabul */}
+          <div className="pt-2 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="fd text-xl font-extrabold text-emerald-950">
+                Profil Anabul ({pets.length})
+              </h3>
+              {pets.length < 6 && (
+                <button
+                  type="button"
+                  onClick={addPet}
+                  className="px-4 py-2 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-extrabold transition"
+                >
+                  + Tambah Anabul
+                </button>
+              )}
             </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500">Tarif per malam:</span>
-              <span className="font-bold">{formatRp(Math.round(activePet.basePrice * activeRoom.multiplier))}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500">Durasi Titip:</span>
-              <span className="font-bold">{nights} Malam</span>
-            </div>
+
+            {pets.map((pet, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-4"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold text-emerald-800 uppercase">
+                    🐾 Anabul #{idx + 1}
+                  </span>
+                  {pets.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removePet(idx)}
+                      className="text-xs font-extrabold text-rose-600 hover:underline"
+                    >
+                      Hapus
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid sm:grid-cols-3 gap-3">
+                  <label className="lbl">
+                    Nama Anabul
+                    <input
+                      type="text"
+                      required
+                      placeholder="Contoh: Mozzy"
+                      value={pet.name}
+                      onChange={(e) => updatePet(idx, "name", e.target.value)}
+                      className="inp"
+                    />
+                  </label>
+
+                  <label className="lbl">
+                    Jenis Hewan
+                    <select
+                      value={pet.type}
+                      onChange={(e) => updatePet(idx, "type", e.target.value)}
+                      className="inp"
+                    >
+                      <option value="Kucing">Kucing</option>
+                      <option value="Anjing Ras Kecil">Anjing Ras Kecil</option>
+                      <option value="Kelinci">Kelinci</option>
+                    </select>
+                  </label>
+
+                  <label className="lbl">
+                    Ras / Warna
+                    <input
+                      type="text"
+                      placeholder="Contoh: Persian"
+                      value={pet.breed}
+                      onChange={(e) => updatePet(idx, "breed", e.target.value)}
+                      className="inp"
+                    />
+                  </label>
+                </div>
+
+                <label className="lbl">
+                  Catatan Pakan / Kebiasaan Khusus
+                  <input
+                    type="text"
+                    placeholder="Contoh: Makan 3x sehari, tidak boleh dicampur wetfood ikan"
+                    value={pet.note}
+                    onChange={(e) => updatePet(idx, "note", e.target.value)}
+                    className="inp"
+                  />
+                </label>
+              </div>
+            ))}
           </div>
-          <div className="border-t border-dashed border-slate-200 pt-4 mb-6 flex justify-between items-end">
-            <div>
-              <p className="text-xs text-slate-500">Total Estimasi</p>
-              <p className="fd text-3xl font-black text-emerald-700">{formatRp(calculatedTotal)}</p>
-            </div>
-            <span className="text-xs text-emerald-600 font-bold">✓ Termasuk PPN &amp; Perawatan</span>
-          </div>
-          <a
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn w-full py-4 text-base shadow-lg shadow-emerald-600/20 text-center block"
-          >
-            💬 Kirim Booking via WhatsApp
-          </a>
-        </div>
+
+          {errorMsg && (
+            <p className="text-sm font-bold text-rose-600 bg-rose-50 px-4 py-3 rounded-xl">
+              ⚠️ {errorMsg}
+            </p>
+          )}
+
+          <button type="submit" className="btn w-full py-4 text-base">
+            💬 Kirim Reservasi ke WhatsApp Admin
+          </button>
+        </form>
       </div>
-    </div>
+    </section>
   );
 }
