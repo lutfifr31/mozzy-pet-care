@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { CABANG_WA } from "../config/contact";
 
 const DEFAULT_PET = { name: "", type: "Kucing", breed: "", note: "" };
+const API_BASE_URL = "http://127.0.0.1:8000";
 
 export default function PetBooking() {
   const todayIso = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4)
@@ -29,6 +30,8 @@ export default function PetBooking() {
     }
   });
   const [errorMsg, setErrorMsg] = useState("");
+  const [successCode, setSuccessCode] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const serializedPets = JSON.stringify(pets);
 
@@ -71,9 +74,10 @@ export default function PetBooking() {
     setCheckOut("");
     setPets([{ ...DEFAULT_PET }]);
     setErrorMsg("");
+    setSuccessCode("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!ownerName.trim() || !checkIn || !checkOut) {
       setErrorMsg("Lengkapi nama pemilik, tanggal check-in, dan tanggal check-out.");
@@ -90,7 +94,50 @@ export default function PetBooking() {
     }
 
     setErrorMsg("");
+    setSuccessCode("");
+    setIsSubmitting(true);
+
     const selectedCabang = CABANG_WA[cabang] || CABANG_WA.sudirman;
+
+    let kodeBooking = "";
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          branch_code: cabang,
+          owner_name: ownerName.trim(),
+          phone_number: "",
+          check_in: checkIn,
+          check_out: checkOut,
+          pickup_service: false,
+          grooming_service: false,
+          total_price: 0,
+          pets: pets.map((p) => ({
+            name: p.name.trim(),
+            type: p.type,
+            breed: p.breed.trim(),
+            note: p.note.trim(),
+          })),
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || "Gagal menyimpan data booking.");
+      }
+
+      kodeBooking = data.booking_code;
+      setSuccessCode(kodeBooking);
+    } catch (err) {
+      setErrorMsg(
+        `Gagal menyambung ke server database (${err.message}). Pastikan backend FastAPI sedang berjalan.`
+      );
+      setIsSubmitting(false);
+      return;
+    } finally {
+      setIsSubmitting(false);
+    }
 
     const daftarAnabul = pets
       .map(
@@ -103,6 +150,7 @@ export default function PetBooking() {
 
     const pesan =
       `Halo Momozzy Care, saya ingin reservasi penitipan:\n` +
+      `• Kode Booking: ${kodeBooking}\n` +
       `• Cabang: ${selectedCabang.nama}\n` +
       `• Nama Pemilik: ${ownerName.trim()}\n` +
       `• Check-in: ${checkIn}\n` +
@@ -300,8 +348,21 @@ export default function PetBooking() {
             </p>
           )}
 
-          <button type="submit" className="btn w-full py-4 text-base">
-            💬 Kirim Reservasi ke WhatsApp Admin
+          {successCode && (
+            <p className="text-sm font-bold text-emerald-800 bg-emerald-100 px-4 py-3 rounded-xl">
+              ✅ Reservasi tersimpan di database dengan kode booking:{" "}
+              <span className="font-mono underline">{successCode}</span>
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn w-full py-4 text-base disabled:opacity-60"
+          >
+            {isSubmitting
+              ? "⏳ Menyimpan ke Database..."
+              : "💬 Kirim Reservasi ke WhatsApp Admin"}
           </button>
         </form>
       </div>
