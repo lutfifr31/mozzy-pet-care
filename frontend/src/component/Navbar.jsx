@@ -16,6 +16,9 @@ const MENU_ITEMS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    () => Boolean(localStorage.getItem("momozzy_token"))
+  );
   const location = useLocation();
 
   useEffect(() => {
@@ -25,7 +28,18 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    const syncAuth = () => setIsLoggedIn(Boolean(localStorage.getItem("momozzy_token")));
+    window.addEventListener("momozzy-auth-change", syncAuth);
+    window.addEventListener("storage", syncAuth);
+    return () => {
+      window.removeEventListener("momozzy-auth-change", syncAuth);
+      window.removeEventListener("storage", syncAuth);
+    };
+  }, []);
+
+  useEffect(() => {
     setMobileOpen(false);
+    setIsLoggedIn(Boolean(localStorage.getItem("momozzy_token")));
   }, [location.pathname]);
 
   return (
@@ -74,7 +88,31 @@ export default function Navbar() {
         </div>
 
         {/* Tombol Kanan & Hamburger HP */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          {isLoggedIn ? (
+            <>
+              <Link
+                to="/dashboard"
+                className="px-3.5 py-2 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs md:text-sm font-extrabold transition"
+              >
+                Dashboard
+              </Link>
+              <Link
+                to="/profile"
+                className="hidden sm:inline-flex px-3.5 py-2 rounded-full border-2 border-emerald-200 text-emerald-800 hover:bg-emerald-50 text-xs md:text-sm font-extrabold transition"
+              >
+                Profil
+              </Link>
+            </>
+          ) : (
+            <Link
+              to="/login"
+              className="px-3.5 py-2 rounded-full border-2 border-emerald-200 text-emerald-800 hover:bg-emerald-50 text-xs md:text-sm font-extrabold transition"
+            >
+              Login
+            </Link>
+          )}
+
           <Link to="/booking" className="btn px-4 py-2.5 text-xs md:text-sm">
             Booking
           </Link>
@@ -92,7 +130,7 @@ export default function Navbar() {
 
       {/* Dropdown Menu Mobile */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-emerald-100 px-6 py-4 shadow-xl">
+        <div className="lg:hidden bg-white border-t border-emerald-100 px-6 py-4 shadow-xl space-y-3">
           <div className="grid grid-cols-2 gap-2">
             {MENU_ITEMS.map((item) => (
               <NavLink
@@ -110,6 +148,32 @@ export default function Navbar() {
                 {item.label}
               </NavLink>
             ))}
+          </div>
+
+          <div className="pt-2 border-t border-emerald-100 flex gap-2">
+            {isLoggedIn ? (
+              <>
+                <Link
+                  to="/dashboard"
+                  className="flex-1 text-center py-2.5 rounded-xl bg-emerald-100 text-emerald-900 text-sm font-extrabold"
+                >
+                  Dashboard
+                </Link>
+                <Link
+                  to="/profile"
+                  className="flex-1 text-center py-2.5 rounded-xl border-2 border-emerald-200 text-emerald-800 text-sm font-extrabold"
+                >
+                  Profil
+                </Link>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                className="w-full text-center py-2.5 rounded-xl border-2 border-emerald-200 text-emerald-800 text-sm font-extrabold"
+              >
+                Login Admin
+              </Link>
+            )}
           </div>
         </div>
       )}

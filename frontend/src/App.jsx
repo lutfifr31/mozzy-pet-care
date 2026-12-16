@@ -14,6 +14,9 @@ import FasilitasPage from "./page/FasilitasPage.jsx";
 import GaleriPage from "./page/GaleriPage.jsx";
 import PantauAnabulPage from "./page/PantauAnabulPage.jsx";
 import KontakPage from "./page/KontakPage.jsx";
+import LoginPage from "./page/LoginPage.jsx";
+import DashboardPage from "./page/DashboardPage.jsx";
+import ProfilePage from "./page/ProfilePage.jsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -88,6 +91,9 @@ export default function App() {
               }
             />
             <Route path="/kontak" element={<KontakPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>
