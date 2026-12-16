@@ -1,174 +1,168 @@
 import React, { useState } from "react";
-import { CABANG_WA } from "../config/contact";
+
+const CABANG_INFO = [
+  {
+    nama: "Cabang Utama — Sudirman, Jakarta Selatan",
+    alamat: "Jl. Jenderal Sudirman Kav. 28, Setiabudi, Jakarta Selatan",
+    jam: "Setiap Hari • 08.00 – 20.00 WIB",
+    wa: "6281234567890",
+  },
+  {
+    nama: "Cabang Bogor — Bojong Gede, Kab. Bogor",
+    alamat: "Jl. Raya Bojong Gede No. 14, Kabupaten Bogor",
+    jam: "Setiap Hari • 08.00 – 20.00 WIB",
+    wa: "6281234567891",
+  },
+];
 
 export default function KontakPage() {
-  const [cabang, setCabang] = useState("sudirman");
+  const [cabangIndex, setCabangIndex] = useState(0);
   const [nama, setNama] = useState("");
   const [jenisHewan, setJenisHewan] = useState("Kucing");
   const [pesan, setPesan] = useState("");
-  const [terkirim, setTerkirim] = useState(false);
 
-  const infoCabang = CABANG_WA[cabang] || CABANG_WA.sudirman;
+  const cabangAktif = CABANG_INFO[cabangIndex];
 
-  const handleSubmit = (e) => {
+  const handleKirimWa = (e) => {
     e.preventDefault();
-    setTerkirim(true);
-    const teksWa = `Halo Momozzy Care (${infoCabang.nama})! Saya ${
-      nama || "Calon Tamu"
-    } ingin bertanya mengenai penitipan ${jenisHewan}.\n\nPesan: ${pesan}`;
+    const teks = `Halo Admin MomozzyCare (${cabangAktif.nama}), saya *${
+      nama || "Cat Parent"
+    }* ingin bertanya mengenai layanan penitipan *${jenisHewan}*:\n\n${pesan}`;
     window.open(
-      `https://wa.me/${infoCabang.nomor}?text=${encodeURIComponent(teksWa)}`,
-      "_blank",
-      "noopener,noreferrer"
+      `https://wa.me/${cabangAktif.wa}?text=${encodeURIComponent(teks)}`,
+      "_blank"
     );
   };
 
   return (
-    <div className="pt-28 pb-20 px-6 md:px-12 max-w-7xl mx-auto">
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <span className="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-3">
-          📍 LOKASI &amp; LAYANAN PELANGGAN
-        </span>
-        <h1 className="fd text-4xl md:text-5xl font-extrabold text-emerald-950 mb-4">
-          Hubungi &amp; Kunjungi Momozzy Care
-        </h1>
-        <p className="text-slate-600 font-medium">
-          Ingin survei kamar dulu sebelum menitipkan anabul? Silakan datang langsung pada jam operasional atau hubungi tim kami.
-        </p>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-8 items-start">
-        <div className="space-y-6">
-          <div className="bg-emerald-950 text-white rounded-3xl p-8 shadow-xl">
-            <h2 className="text-2xl font-extrabold mb-6">
-              Informasi Cabang Terpilih
-            </h2>
-            <ul className="space-y-5 text-sm">
-              <li className="flex items-start gap-3.5">
-                <span className="text-xl">🏨</span>
-                <div>
-                  <p className="font-extrabold text-amber-300">Cabang</p>
-                  <p className="text-emerald-100 mt-0.5">{infoCabang.nama}</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-3.5">
-                <span className="text-xl">📍</span>
-                <div>
-                  <p className="font-extrabold text-amber-300">Alamat Lengkap</p>
-                  <p className="text-emerald-100 mt-0.5 leading-relaxed">
-                    {infoCabang.alamat}
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-start gap-3.5">
-                <span className="text-xl">⏰</span>
-                <div>
-                  <p className="font-extrabold text-amber-300">
-                    Jam Check-In &amp; Survei Kamar
-                  </p>
-                  <p className="text-emerald-100 mt-0.5">
-                    Setiap Hari (Senin – Minggu): 08.00 – 20.00 WIB
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-start gap-3.5">
-                <span className="text-xl">💬</span>
-                <div>
-                  <p className="font-extrabold text-amber-300">
-                    WhatsApp Admin Cabang
-                  </p>
-                  <p className="text-emerald-100 mt-0.5">+{infoCabang.nomor}</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <div className="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6">
-            <h3 className="font-extrabold text-amber-900 mb-1">
-              💡 Tips Sebelum Survei Lokasi
-            </h3>
-            <p className="text-sm text-amber-800 leading-relaxed">
-              Demi menjaga ketenangan anabul yang sedang menginap, kunjungan survei kamar dibatasi maksimal 2 orang per sesi dengan alas kaki steril yang kami sediakan.
-            </p>
-          </div>
+    <section className="py-10 md:py-14 bg-[#FFF5E5]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#fce8c8] text-[#4A0D18] border border-[#E0C375]">
+            Hubungi Kami
+          </span>
+          <h1 className="font-hotel text-3xl sm:text-4xl font-bold text-[#4A0D18] mt-2">
+            Lokasi Cabang &amp; Konsultasi Cepat
+          </h1>
+          <p className="text-sm sm:text-base text-[#4A0D18]/80 mt-1.5">
+            Jadwalkan survei kamar langsung atau tanyakan ketersediaan suite sebelum anabul menginap.
+          </p>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white rounded-3xl p-8 border-2 border-emerald-100 shadow-lg space-y-5"
-        >
-          <div>
-            <h2 className="text-2xl font-extrabold text-emerald-950">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Kolom Kiri: Kartu Info Cabang */}
+          <div className="lg:col-span-5 space-y-4">
+            {CABANG_INFO.map((item, idx) => (
+              <div
+                key={idx}
+                onClick={() => setCabangIndex(idx)}
+                className={`rounded-2xl p-5 border transition-all cursor-pointer ${
+                  cabangIndex === idx
+                    ? "bg-[#4A0D18] text-[#FFF5E5] border-[#D92243] shadow-md"
+                    : "bg-white text-[#4A0D18] border-[#E0C375] hover:border-[#D92243]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                      cabangIndex === idx
+                        ? "bg-[#D92243] text-white"
+                        : "bg-[#fce8c8] text-[#4A0D18]"
+                    }`}
+                  >
+                    {idx === 0 ? "Jakarta Selatan" : "Kabupaten Bogor"}
+                  </span>
+                  <span className="text-xs font-semibold opacity-80">{item.jam}</span>
+                </div>
+                <h2 className="font-hotel text-xl font-bold mt-2.5">{item.nama}</h2>
+                <p className="text-xs sm:text-sm opacity-85 mt-1 leading-relaxed">
+                  {item.alamat}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Kolom Kanan: Form Pertanyaan Rapi */}
+          <div className="lg:col-span-7 rounded-3xl bg-white p-6 sm:p-8 border border-[#E0C375] shadow-sm">
+            <h2 className="font-hotel text-2xl sm:text-3xl font-bold text-[#4A0D18]">
               Kirim Pertanyaan Cepat
             </h2>
-            <p className="text-sm text-slate-500 mt-1">
-              Pilih cabang tujuan lalu isi form untuk langsung terhubung ke WhatsApp admin.
+            <p className="text-sm text-[#4A0D18]/75 mt-1 mb-6">
+              Pilih cabang tujuan lalu isi form di bawah untuk terhubung langsung dengan WhatsApp admin.
             </p>
+
+            <form onSubmit={handleKirimWa} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wide text-[#4A0D18] mb-1.5">
+                  Pilih Lokasi Cabang
+                </label>
+                <select
+                  value={cabangIndex}
+                  onChange={(e) => setCabangIndex(Number(e.target.value))}
+                  className="w-full rounded-xl bg-[#FFF5E5]/60 border border-[#E0C375] px-4 py-2.5 text-sm font-medium text-[#4A0D18] focus:outline-none focus:border-[#D92243] focus:bg-white"
+                >
+                  {CABANG_INFO.map((c, idx) => (
+                    <option key={idx} value={idx}>
+                      {c.nama}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#4A0D18] mb-1.5">
+                    Nama Pemilik
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={nama}
+                    onChange={(e) => setNama(e.target.value)}
+                    placeholder="Masukkan namamu"
+                    className="w-full rounded-xl bg-[#FFF5E5]/60 border border-[#E0C375] px-4 py-2.5 text-sm text-[#4A0D18] placeholder:text-[#4A0D18]/45 focus:outline-none focus:border-[#D92243] focus:bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wide text-[#4A0D18] mb-1.5">
+                    Jenis Hewan Peliharaan
+                  </label>
+                  <select
+                    value={jenisHewan}
+                    onChange={(e) => setJenisHewan(e.target.value)}
+                    className="w-full rounded-xl bg-[#FFF5E5]/60 border border-[#E0C375] px-4 py-2.5 text-sm font-medium text-[#4A0D18] focus:outline-none focus:border-[#D92243] focus:bg-white"
+                  >
+                    <option value="Kucing">Kucing</option>
+                    <option value="Kitten">Kitten (&lt; 6 Bulan)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wide text-[#4A0D18] mb-1.5">
+                  Pertanyaan atau Jadwal Survei
+                </label>
+                <textarea
+                  rows={4}
+                  required
+                  value={pesan}
+                  onChange={(e) => setPesan(e.target.value)}
+                  placeholder="Contoh: Halo kak, apakah kamar VIP tersedia untuk tanggal 20-25 Desember?"
+                  className="w-full rounded-xl bg-[#FFF5E5]/60 border border-[#E0C375] px-4 py-2.5 text-sm text-[#4A0D18] placeholder:text-[#4A0D18]/45 focus:outline-none focus:border-[#D92243] focus:bg-white"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3.5 px-6 rounded-full text-sm sm:text-base font-bold bg-[#D92243] text-white shadow-sm hover:bg-[#b81835] transition-colors cursor-pointer"
+              >
+                💬 Kirim Pesan ke Admin Cabang
+              </button>
+            </form>
           </div>
-
-          <div>
-            <label className="lbl">Pilih Lokasi Cabang</label>
-            <select
-              value={cabang}
-              onChange={(e) => setCabang(e.target.value)}
-              className="inp"
-            >
-              {Object.entries(CABANG_WA).map(([key, data]) => (
-                <option key={key} value={key}>
-                  {data.nama}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="lbl">Nama Pemilik</label>
-            <input
-              type="text"
-              required
-              value={nama}
-              onChange={(e) => setNama(e.target.value)}
-              placeholder="Masukkan namamu"
-              className="inp"
-            />
-          </div>
-
-          <div>
-            <label className="lbl">Jenis Hewan Peliharaan</label>
-            <select
-              value={jenisHewan}
-              onChange={(e) => setJenisHewan(e.target.value)}
-              className="inp"
-            >
-              <option value="Kucing">Kucing</option>
-              <option value="Anjing Ras Kecil">Anjing Ras Kecil</option>
-              <option value="Kelinci">Kelinci</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="lbl">Pertanyaan atau Jadwal Survei</label>
-            <textarea
-              rows="4"
-              required
-              value={pesan}
-              onChange={(e) => setPesan(e.target.value)}
-              placeholder="Contoh: Halo kak, apakah kamar VIP tersedia untuk tanggal 20-25 Desember?"
-              className="inp"
-            />
-          </div>
-
-          <button type="submit" className="btn w-full py-4 text-base">
-            💬 Kirim Pesan ke Admin Cabang
-          </button>
-
-          {terkirim && (
-            <p className="text-center text-xs font-extrabold text-emerald-700 bg-emerald-50 py-2.5 rounded-xl">
-              ✅ Membuka WhatsApp {infoCabang.nama}...
-            </p>
-          )}
-        </form>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
