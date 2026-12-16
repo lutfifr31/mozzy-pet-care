@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/momozzy-hero.svg" alt="MomozzyCare Cat Hotel & Boarding" width="100%">
+  <img src="frontend/public/momozzy-hero.svg" alt="MomozzyCare Cat Hotel & Boarding" width="100%">
 </div>
 
 <h1 align="center">MomozzyCare — Cat Hotel & Boarding</h1>
