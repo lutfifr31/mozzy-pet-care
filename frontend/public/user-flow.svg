@@ -1,0 +1,310 @@
+<svg width="1200" height="470" viewBox="0 0 1200 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    /* Sinkron dengan Banner Utama: 5 detik Sun (Burgundy/Gold), 5 detik Moon (Hitam/Putih) */
+    @keyframes sunFade {
+      0%, 43% { opacity: 1; }
+      50%, 93% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes moonFade {
+      0%, 43% { opacity: 0; }
+      50%, 93% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes textGoldToWhite {
+      0%, 43% { fill: #E0C375; }
+      50%, 93% { fill: #FFFFFF; }
+      100% { fill: #E0C375; }
+    }
+    @keyframes textCreamToWhite {
+      0%, 43% { fill: #FFF5E5; }
+      50%, 93% { fill: #FFFFFF; }
+      100% { fill: #FFF5E5; }
+    }
+    @keyframes flowStream {
+      0% { stroke-dashoffset: 160; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes diamondPulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.65; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .sun-layer {
+      animation: sunFade 10s ease-in-out infinite;
+    }
+    .moon-layer {
+      animation: moonFade 10s ease-in-out infinite;
+    }
+    .txt-gold-white {
+      animation: textGoldToWhite 10s ease-in-out infinite;
+    }
+    .txt-cream-white {
+      animation: textCreamToWhite 10s ease-in-out infinite;
+    }
+    .flow-line {
+      stroke-dasharray: 12 8;
+      animation: flowStream 3.2s linear infinite;
+    }
+    .node-pulse-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: diamondPulse 2.8s ease-in-out 0s infinite;
+    }
+    .node-pulse-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: diamondPulse 2.8s ease-in-out 0.9s infinite;
+    }
+    .node-pulse-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: diamondPulse 2.8s ease-in-out 1.8s infinite;
+    }
+  </style>
+
+  <defs>
+    
+    <linearGradient id="velvetBgSun" x1="0" y1="0" x2="1200" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E0308" />
+      <stop offset="50%" stop-color="#3E0914" />
+      <stop offset="100%" stop-color="#22040A" />
+    </linearGradient>
+
+    
+    <linearGradient id="cardGradSun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A0D18" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#24040B" stop-opacity="0.95" />
+    </linearGradient>
+
+    
+    <linearGradient id="cardGradMoon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141418" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#070709" stop-opacity="0.98" />
+    </linearGradient>
+
+    
+    <linearGradient id="champagneGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5E5" />
+      <stop offset="30%" stop-color="#E8CE88" />
+      <stop offset="70%" stop-color="#C59B42" />
+      <stop offset="100%" stop-color="#F3D999" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="1200" height="470" rx="18" fill="#050507" />
+  <rect width="1200" height="470" rx="18" fill="url(#velvetBgSun)" class="sun-layer" />
+
+  
+  
+  <g class="moon-layer">
+    <rect x="18" y="18" width="1164" height="434" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.2" />
+    <rect x="28" y="28" width="1144" height="414" rx="8" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="0.8" />
+    <g stroke="#FFFFFF" stroke-width="1.2" opacity="0.85">
+      <path d="M28 54 H54 V28" /><rect x="35" y="35" width="7" height="7" transform="rotate(45 38.5 38.5)" fill="none" />
+      <path d="M1172 54 H1146 V28" /><rect x="1158" y="35" width="7" height="7" transform="rotate(45 1161.5 38.5)" fill="none" />
+      <path d="M28 416 H54 V442" /><rect x="35" y="428" width="7" height="7" transform="rotate(45 38.5 431.5)" fill="none" />
+      <path d="M1172 416 H1146 V442" /><rect x="1158" y="428" width="7" height="7" transform="rotate(45 1161.5 431.5)" fill="none" />
+    </g>
+  </g>
+
+  
+  <g class="sun-layer">
+    <rect x="18" y="18" width="1164" height="434" rx="12" fill="none" stroke="url(#champagneGold)" stroke-opacity="0.65" stroke-width="1.2" />
+    <rect x="28" y="28" width="1144" height="414" rx="8" fill="none" stroke="#E0C375" stroke-opacity="0.25" stroke-width="0.8" />
+    <g stroke="url(#champagneGold)" stroke-width="1.2" opacity="0.85">
+      <path d="M28 54 H54 V28" /><rect x="35" y="35" width="7" height="7" transform="rotate(45 38.5 38.5)" fill="none" />
+      <path d="M1172 54 H1146 V28" /><rect x="1158" y="35" width="7" height="7" transform="rotate(45 1161.5 38.5)" fill="none" />
+      <path d="M28 416 H54 V442" /><rect x="35" y="428" width="7" height="7" transform="rotate(45 38.5 431.5)" fill="none" />
+      <path d="M1172 416 H1146 V442" /><rect x="1158" y="428" width="7" height="7" transform="rotate(45 1161.5 431.5)" fill="none" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(600, 62)">
+    <text x="0" y="0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="4" class="txt-gold-white">
+      GUEST JOURNEY  •  SEAMLESS RESERVATION &amp; CARE
+    </text>
+
+    
+    <text x="0" y="38" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="34" font-weight="700" letter-spacing="0.4" class="txt-cream-white sun-layer">
+      Alur Pengalaman Tamu <tspan font-style="italic" fill="url(#champagneGold)">MomozzyCare</tspan>
+    </text>
+    <text x="0" y="38" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="34" font-weight="700" letter-spacing="0.4" fill="#FFFFFF" class="moon-layer">
+      Alur Pengalaman Tamu <tspan font-style="italic">MomozzyCare</tspan>
+    </text>
+
+    
+    <line x1="-220" y1="54" x2="-16" y2="54" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" />
+    <polygon points="0,49 5,54 0,59 -5,54" class="txt-gold-white" />
+    <line x1="16" y1="54" x2="220" y2="54" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" />
+  </g>
+
+  
+  <g>
+    
+    <line x1="180" y1="224" x2="1020" y2="224" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.2" />
+    
+    <line x1="180" y1="224" x2="1020" y2="224" stroke="url(#champagneGold)" stroke-width="2" class="flow-line sun-layer" />
+    
+    <line x1="180" y1="224" x2="1020" y2="224" stroke="#FFFFFF" stroke-width="2" class="flow-line moon-layer" />
+
+    
+    <polygon points="320,218 326,224 320,230 314,224" class="txt-gold-white node-pulse-1" />
+    <polygon points="600,218 606,224 600,230 594,224" class="txt-gold-white node-pulse-2" />
+    <polygon points="880,218 886,224 880,230 874,224" class="txt-gold-white node-pulse-3" />
+  </g>
+
+  
+
+  
+  <g transform="translate(56, 144)">
+    <rect width="248" height="236" rx="14" fill="url(#cardGradMoon)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.1" class="moon-layer" />
+    <rect width="248" height="236" rx="14" fill="url(#cardGradSun)" stroke="url(#champagneGold)" stroke-opacity="0.7" stroke-width="1.2" class="sun-layer" />
+
+    
+    <text x="124" y="28" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="12" font-weight="700" letter-spacing="3" class="txt-gold-white">
+      TAHAP I
+    </text>
+
+    
+    <circle cx="124" cy="80" r="30" fill="#180206" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1" class="sun-layer" />
+    <circle cx="124" cy="80" r="30" fill="#0B0B0E" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" class="moon-layer" />
+    <circle cx="124" cy="80" r="24" fill="none" stroke="#E0C375" stroke-opacity="0.45" stroke-width="0.8" class="sun-layer" />
+
+    
+    <g stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M113 91 V77 A11 11 0 0 1 135 77 V91 Z" fill="none" stroke="#E0C375" class="sun-layer" />
+      <path d="M113 91 V77 A11 11 0 0 1 135 77 V91 Z" fill="none" stroke="#FFFFFF" class="moon-layer" />
+      <circle cx="124" cy="77" r="3" fill="#FFF5E5" class="sun-layer" />
+      <circle cx="124" cy="77" r="3" fill="#FFFFFF" class="moon-layer" />
+    </g>
+
+    
+    <text x="124" y="138" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="18.5" font-weight="700" class="txt-cream-white">
+      Pilih Cabang &amp; Suite
+    </text>
+    <text x="124" y="164" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      Tentukan lokasi Sudirman atau
+    </text>
+    <text x="124" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      Bojong Gede dengan konsep
+    </text>
+    <text x="124" y="200" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      privat 1 kamar 1 anabul.
+    </text>
+  </g>
+
+  
+  <g transform="translate(336, 144)">
+    <rect width="248" height="236" rx="14" fill="url(#cardGradMoon)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.1" class="moon-layer" />
+    <rect width="248" height="236" rx="14" fill="url(#cardGradSun)" stroke="url(#champagneGold)" stroke-opacity="0.7" stroke-width="1.2" class="sun-layer" />
+
+    <text x="124" y="28" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="12" font-weight="700" letter-spacing="3" class="txt-gold-white">
+      TAHAP II
+    </text>
+
+    <circle cx="124" cy="80" r="30" fill="#180206" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1" class="sun-layer" />
+    <circle cx="124" cy="80" r="30" fill="#0B0B0E" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" class="moon-layer" />
+    <circle cx="124" cy="80" r="24" fill="none" stroke="#E0C375" stroke-opacity="0.45" stroke-width="0.8" class="sun-layer" />
+
+    
+    <g stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="118" cy="76" r="6" fill="none" stroke="#E0C375" class="sun-layer" />
+      <path d="M123 80 L134 91 M130 87 L133 84 M133 90 L136 87" fill="none" stroke="#E0C375" class="sun-layer" />
+      <circle cx="118" cy="76" r="6" fill="none" stroke="#FFFFFF" class="moon-layer" />
+      <path d="M123 80 L134 91 M130 87 L133 84 M133 90 L136 87" fill="none" stroke="#FFFFFF" class="moon-layer" />
+    </g>
+
+    <text x="124" y="138" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="18.5" font-weight="700" class="txt-cream-white">
+      Booking &amp; Kode Unik
+    </text>
+    <text x="124" y="164" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      Hitung estimasi durasi inap,
+    </text>
+    <text x="124" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      lengkapi profil anabul, dan
+    </text>
+    <text x="124" y="200" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      terima Kode Booking instan.
+    </text>
+  </g>
+
+  
+  <g transform="translate(616, 144)">
+    <rect width="248" height="236" rx="14" fill="url(#cardGradMoon)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.1" class="moon-layer" />
+    <rect width="248" height="236" rx="14" fill="url(#cardGradSun)" stroke="url(#champagneGold)" stroke-opacity="0.7" stroke-width="1.2" class="sun-layer" />
+
+    <text x="124" y="28" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="12" font-weight="700" letter-spacing="3" class="txt-gold-white">
+      TAHAP III
+    </text>
+
+    <circle cx="124" cy="80" r="30" fill="#180206" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1" class="sun-layer" />
+    <circle cx="124" cy="80" r="30" fill="#0B0B0E" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" class="moon-layer" />
+    <circle cx="124" cy="80" r="24" fill="none" stroke="#E0C375" stroke-opacity="0.45" stroke-width="0.8" class="sun-layer" />
+
+    
+    <g stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M112 85 L114 73 L120 79 L124 71 L128 79 L134 73 L136 85 Z" fill="none" stroke="#E0C375" class="sun-layer" />
+      <line x1="112" y1="89" x2="136" y2="89" stroke="#E0C375" class="sun-layer" />
+      <path d="M112 85 L114 73 L120 79 L124 71 L128 79 L134 73 L136 85 Z" fill="none" stroke="#FFFFFF" class="moon-layer" />
+      <line x1="112" y1="89" x2="136" y2="89" stroke="#FFFFFF" class="moon-layer" />
+    </g>
+
+    <text x="124" y="138" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="18.5" font-weight="700" class="txt-cream-white">
+      Check-In Suite VIP
+    </text>
+    <text x="124" y="164" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      Anabul menempati suite full AC
+    </text>
+    <text x="124" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      steril, bebas kontak silang,
+    </text>
+    <text x="124" y="200" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      serta pengawasan CCTV 24 jam.
+    </text>
+  </g>
+
+  
+  <g transform="translate(896, 144)">
+    <rect width="248" height="236" rx="14" fill="url(#cardGradMoon)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.1" class="moon-layer" />
+    <rect width="248" height="236" rx="14" fill="url(#cardGradSun)" stroke="url(#champagneGold)" stroke-opacity="0.7" stroke-width="1.2" class="sun-layer" />
+
+    <text x="124" y="28" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="12" font-weight="700" letter-spacing="3" class="txt-gold-white">
+      TAHAP IV
+    </text>
+
+    <circle cx="124" cy="80" r="30" fill="#180206" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1" class="sun-layer" />
+    <circle cx="124" cy="80" r="30" fill="#0B0B0E" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" class="moon-layer" />
+    <circle cx="124" cy="80" r="24" fill="none" stroke="#E0C375" stroke-opacity="0.45" stroke-width="0.8" class="sun-layer" />
+
+    
+    <g stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 80 Q124 68 138 80 Q124 92 110 80 Z" fill="none" stroke="#E0C375" class="sun-layer" />
+      <circle cx="124" cy="80" r="3.5" fill="#FFF5E5" class="sun-layer" />
+      <path d="M110 80 Q124 68 138 80 Q124 92 110 80 Z" fill="none" stroke="#FFFFFF" class="moon-layer" />
+      <circle cx="124" cy="80" r="3.5" fill="#FFFFFF" class="moon-layer" />
+    </g>
+
+    <text x="124" y="138" text-anchor="middle" font-family="&#39;Times New Roman&#39;, Georgia, serif" font-size="18.5" font-weight="700" class="txt-cream-white">
+      Pantau Real-Time
+    </text>
+    <text x="124" y="164" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      Gunakan Kode Booking untuk
+    </text>
+    <text x="124" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      cek log makan, kesehatan, dan
+    </text>
+    <text x="124" y="200" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" opacity="0.78" class="txt-cream-white">
+      update foto/video tiap hari.
+    </text>
+  </g>
+
+  
+  <g transform="translate(600, 416)">
+    <text x="0" y="0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.2" class="txt-gold-white">
+      BERANDA   →   /BOOKING   →   SUITE CHECK-IN   →   /PANTAU
+    </text>
+  </g>
+</svg>
